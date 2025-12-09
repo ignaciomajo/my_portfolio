@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ignacio Majo — Data & AI Portfolio 2025</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --bg-main: #050a14; /* Negro azulado profundo */
+            --neon-cyan: #00e1ff;
+            --neon-purple: #bd00ff;
+            --text-light: #e5e5e5;
+            --text-dim: #a0a8b8;
+            /* Glassmorphism */
+            --glass-bg: rgba(20, 25, 40, 0.6);
+            --glass-border: 1px solid rgba(0, 225, 255, 0.15);
+            --glass-blur: blur(12px);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            /* Fondo complejo: gradiente oscuro + patrón de red sutil */
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 225, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(189, 0, 255, 0.08) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300e1ff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif; /* Fuente Tech */
+            color: #fff;
+        }
+
+        a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        /* Efecto de subrayado brillante en links */
+        nav a::after, .project-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after, .project-link:hover::after {
+            width: 100%;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(5, 10, 20, 0.85);
+            backdrop-filter: var(--glass-blur);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: var(--glass-border);
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #lang-switch {
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid var(--neon-cyan);
+            padding: 6px 12px;
+            border-radius: 4px;
+            color: var(--neon-cyan);
+            background: rgba(0, 225, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        #lang-switch:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+        nav a { 
+            font-size: 0.95rem; 
+            color: var(--text-light);
+        }
+
+        /* --- LAYOUT --- */
+        section {
+            max-width: 1000px;
+            margin: auto;
+            padding: 100px 20px;
+        }
+
+        /* --- HERO SECTION (Foto + Texto) --- */
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero span {
+            background: linear-gradient(to right, var(--neon-cyan), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 600px;
+        }
+
+        /* Contenedor de la foto con efecto de energía */
+        .hero-image-container {
+            flex: 0 0 370px;
+            height: 420px;
+            position: relative;
+            border-radius: 20px;
+            /* Efecto de borde brillante doble */
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            padding: 4px; /* Grosor del borde */
+            box-shadow: 0 0 30px rgba(0, 225, 255, 0.3);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            background-color: #1a1f2e; /* Color de fondo si no carga la imagen */
+            border-radius: 16px; /* Un poco menos que el contenedor */
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%); /* Look más cinemático */
+        }
+        
+        /* Efecto de escaneo sobre la foto */
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 50%, rgba(0, 225, 255, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .cta-btn {
+            margin-top: 35px;
+            padding: 14px 28px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -10px rgba(0, 225, 255, 0.5);
+            color: #fff;
+        }
+
+        /* --- HEADINGS & SECTIONS --- */
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            display: inline-block;
+            position: relative;
+        }
+        
+        /* Adorno tecnológico debajo de los H2 */
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), transparent);
+            margin-top: 10px;
+            border-radius: 2px;
+        }
+
+        .section-content {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        /* --- CARDS (Proyectos) - Glassmorphism --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            padding: 30px;
+            border-radius: 16px;
+            border: var(--glass-border);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efecto Hover en Tarjetas */
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 15px 30px -10px rgba(0, 225, 255, 0.2);
+        }
+        
+        /* Brillo sutil en hover */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.35rem;
+            color: var(--neon-cyan);
+        }
+        
+        .card p {
+            color: var(--text-dim);
+        }
+
+        /* --- CLIENT LIST --- */
+        .client-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        /* Icono personalizado para la lista */
+        .client-list li::before {
+            content: '▹';
+            color: var(--neon-purple);
+            font-size: 1.5rem;
+            margin-right: 10px;
+            line-height: 0;
+        }
+
+        /* --- SKILLS CHIPS (Etiquetas) --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .skill-chip {
+            background: rgba(0, 225, 255, 0.08);
+            border: 1px solid rgba(0, 225, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-chip:hover {
+            background: rgba(0, 225, 255, 0.2);
+            box-shadow: 0 0 10px rgba(0, 225, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Pequeño punto brillante en el chip */
+        .skill-chip::before {
+            content: '';
+            display: inline-block;
+            width: 6px; height: 6px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 80px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-container {
+                flex-direction: column-reverse; /* Foto arriba en móvil */
+                text-align: center;
+            }
+             .hero-image-container {
+                flex: 0 0 280px;
+                height: 280px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                margin: 20px auto;
+            }
+             h2::after {
+                margin: 10px auto 0 auto; /* Centrar el adorno */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">IM — DATA & AI</div>
+        <nav>
+            <a data-i18n="nav.about" href="#about">Sobre mí</a>
+            <a data-i18n="nav.projects" href="#proyectos">Proyectos</a>
+            <a data-i18n="nav.client" href="#cliente">Cliente</a>
+            <a data-i18n="nav.skills" href="#skills">Skills</a>
+        </nav>
+        <div id="lang-switch">EN | ES</div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1 data-i18n="hero.title">Ignacio Majo<br><span>Data & AI — Solutions Consultant</span></h1>
+                <p data-i18n="hero.subtitle">
+                    Conecto áreas técnicas con áreas de negocio para impulsar decisiones basadas en datos,
+                    acelerar ventas de soluciones tecnológicas y acompañar al cliente durante todo el ciclo de valor.
+                </p>
+                <a class="cta-btn" href="https://www.linkedin.com/in/ignacio-majo/" target="_blank" data-i18n="hero.cta">Conectar en LinkedIn</a>
+            </div>
+            
+            <div class="hero-image-container">
+                <div class="hero-image">
+                    <img src="./assets/foto_perfil.jpg" alt="Ignacio Majo Profile">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 data-i18n="about.title">Sobre mí</h2>
+        <p class="section-content" data-i18n="about.text">
+            Tengo más de una década trabajando con clientes en distintos países, liderando equipos y construyendo
+            relaciones de confianza a largo plazo. En los últimos dos años me especialicé en <strong>Data Science</strong>
+            y <strong>Soluciones de Datos & AI</strong>, orientándome a roles de <strong>Pre-Sales, Customer Success y
+            Technical Sales</strong>.
+            <br><br>Mi enfoque combina análisis técnico, comunicación clara y entendimiento del impacto de negocio.
+        </p>
+    </section>
+
+    <section id="proyectos">
+        <h2 data-i18n="projects.title">Proyectos Destacados</h2>
+
+        <div class="card-grid">
+            <div class="card">
+                <div>
+                    <h3 data-i18n="projects.p1.title">Predicción de Churn & Retención</h3>
+                    <p style="font-family: 'Space Grotesk'; color: var(--neon-cyan); font-size: 0.9rem;">ML / PYTHON / SCIKIT-LEARN</p>
+                    <p data-i18n="projects.p1.text">Entrenamiento y selección de modelos ML, análisis de drivers y estrategias de retención.</p>
+                </div>
+                <br>
+                <a href="https://github.com/ignaciomajo/proyecto_TelecomX_ML" target="_blank" class="project-link" data-i18n="projects.view">Ver proyecto →</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3 data-i18n="projects.p2.title">Estrategia de Desinversión (Retail)</h3>
+                    <p style="font-family: 'Space Grotesk'; color: var(--neon-cyan); font-size: 0.9rem;">EDA / BUSINESS INSIGHTS</p>
+                    <p data-i18n="projects.p2.text">Análisis exploratorio de datos (EDA), insights accionables y recomendaciones comerciales.</p>
+                </div>
+                <br>
+                <a href="https://github.com/ignaciomajo/challenge_alura_stores" target="_blank" class="project-link" data-i18n="projects.view">Ver proyecto →</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3 data-i18n="projects.p3.title">Gestión de Datos Empresariales</h3>
+                    <p style="font-family: 'Space Grotesk'; color: var(--neon-cyan); font-size: 0.9rem;">SQL SERVER / T-SQL / OPTIMIZATION</p>
+                    <p data-i18n="projects.p3.text">Consultas avanzadas en SQL Server, optimización, CTEs, stored procedures y joins complejos.</p>
+                </div>
+                <br>
+                <a href="https://github.com/ignaciomajo/sql_AdventureWorks2022" target="_blank" class="project-link" data-i18n="projects.view">Ver proyecto →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="cliente">
+        <h2 data-i18n="client.title">Orientación al cliente</h2>
+        <div class="section-content">
+            <p data-i18n="client.intro">Creo profundamente en una filosofía de <strong>Customer Centricity</strong>: entender desafíos reales, traducir necesidades en soluciones y construir confianza a través de resultados medibles.</p>
+            <br>
+            <ul class="client-list" style="list-style: none; padding: 0;">
+                <li data-i18n="client.l1">Escucha activa</li>
+                <li data-i18n="client.l2">Simplificación de lo complejo</li>
+                <li data-i18n="client.l3">Comprensión del impacto de negocio</li>
+                <li data-i18n="client.l4">Relación a largo plazo</li>
+                <li data-i18n="client.l5">Anticipación de obstáculos</li>
+                <li data-i18n="client.l6">Acompañamiento post-implementación</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 data-i18n="skills.title">Stack Técnico & Habilidades</h2>
+        <div class="skills-container">
+            <div class="skill-chip" data-i18n="skills.python">Python (Pandas, NumPy)</div>
+            <div class="skill-chip" data-i18n="skills.ml">Machine Learning (Scikit-Learn, PyTorch, TensorFlow)</div>
+            <div class="skill-chip" data-i18n="skills.sql">SQL Avanzado (T-SQL)</div>
+            <div class="skill-chip" data-i18n="skills.pbi">Power BI (DAX)</div>
+            <div class="skill-chip" data-i18n="skills.eda">EDA & Data Cleaning</div>
+            <div class="skill-chip" data-i18n="skills.git">Git & GitHub</div>
+            <div class="skill-chip" data-i18n="skills.api">APIs & JSON</div>
+            <div class="skill-chip" style="border-color: var(--neon-purple)" data-i18n="skills.consulting">Consultoría Técnica</div>
+            <div class="skill-chip" style="border-color: var(--neon-purple)" data-i18n="skills.presales">Pre-Sales Solutions</div>
+            <div class="skill-chip" style="border-color: var(--neon-purple)" data-i18n="skills.analysis">Análisis Funcional</div>
+        </div>
+    </section>
+
+    <footer>
+        © 2025 Ignacio Majo — Data & AI Solutions. <br>Designed for the future.
+    </footer>
+
+    <script>
+        // Diccionario actualizado con las nuevas claves para la lista de clientes
+        const translations = {
+        es: {
+            "nav.about": "Sobre mí",
+            "nav.projects": "Proyectos",
+            "nav.client": "Cliente",
+            "nav.skills": "Skills",
+            
+            "hero.title": "Ignacio Majo<br><span>Data & AI — Solutions Consultant</span>",
+            "hero.subtitle": "Conecto áreas técnicas con áreas de negocio para impulsar decisiones basadas en datos, acelerar ventas de soluciones tecnológicas y acompañar al cliente durante todo el ciclo de valor.",
+            "hero.cta": "Conectar en LinkedIn",
+
+            "about.title": "Sobre mí",
+            "about.text": "Tengo más de una década trabajando con clientes en distintos países, liderando equipos y construyendo relaciones de confianza a largo plazo. En los últimos dos años me especialicé en <strong>Data Science</strong> y <strong>Soluciones de Datos & AI</strong>, orientándome a roles de <strong>Pre-Sales, Customer Success y Technical Sales</strong>.<br><br>Mi enfoque combina análisis técnico, comunicación clara y entendimiento del impacto de negocio.",
+
+            "projects.title": "Proyectos Destacados",
+            "projects.p1.title": "Predicción de Churn & Retención",
+            "projects.p1.text": "Entrenamiento y selección de modelos ML, análisis de drivers y estrategias de retención.",
+            "projects.p2.title": "Estrategia de Desinversión (Retail)",
+            "projects.p2.text": "Análisis exploratorio de datos (EDA), insights accionables y recomendaciones comerciales.",
+            "projects.p3.title": "Gestión de Datos Empresariales",
+            "projects.p3.text": "Consultas avanzadas en SQL Server, optimización, CTEs, stored procedures y joins complejos.",
+            "projects.view": "Ver proyecto →",
+
+            "client.title": "Orientación al cliente",
+            "client.intro": "Creo profundamente en una filosofía de <strong>Customer Centricity</strong>: entender desafíos reales, traducir necesidades en soluciones y construir confianza a través de resultados medibles.<br><br>Mi enfoque se basa en:",
+            "client.l1": "Escucha activa",
+            "client.l2": "Simplificación de lo complejo",
+            "client.l3": "Comprensión del impacto de negocio",
+            "client.l4": "Relación a largo plazo",
+            "client.l5": "Anticipación de obstáculos",
+            "client.l6": "Acompañamiento post-implementación",
+
+            "skills.title": "Stack Técnico & Habilidades",
+            "skills.python": "Python (Pandas, NumPy)",
+            "skills.ml": "Machine Learning (Scikit-Learn, PyTorch, TensorFlow)",
+            "skills.sql": "SQL Avanzado (T-SQL)",
+            "skills.pbi": "Power BI (DAX)",
+            "skills.eda": "EDA & Data Cleaning",
+            "skills.git": "Git & GitHub",
+            "skills.api": "APIs & JSON",
+            "skills.consulting": "Consultoría Técnica",
+            "skills.presales": "Soluciones de Preventa",
+            "skills.analysis": "Análisis Funcional"
+        },
+        en: {
+            "nav.about": "About Me",
+            "nav.projects": "Projects",
+            "nav.client": "Client",
+            "nav.skills": "Skills",
+
+            "hero.title": "Ignacio Majo<br><span>Data & AI — Solutions Consultant</span>",
+            "hero.subtitle": "I bridge technical and business areas to drive data-driven decisions, accelerate tech solution sales, and support the client throughout the entire value cycle.",
+            "hero.cta": "Connect on LinkedIn",
+
+            "about.title": "About Me",
+            "about.text": "I have over a decade of experience working with clients across different countries, leading teams, and building long-term trust relationships. In the last two years, I have specialized in <strong>Data Science</strong> and <strong>Data & AI Solutions</strong>, focusing on <strong>Pre-Sales, Customer Success, and Technical Sales</strong> roles.<br><br>My approach combines technical analysis, clear communication, and business impact understanding.",
+
+            "projects.title": "Featured Projects",
+            "projects.p1.title": "Churn Prediction & Retention",
+            "projects.p1.text": "ML model training and selection, driver analysis, and retention strategies.",
+            "projects.p2.title": "Divestment Strategy (Retail)",
+            "projects.p2.text": "Exploratory Data Analysis (EDA), actionable insights, and commercial recommendations.",
+            "projects.p3.title": "Enterprise Data Management",
+            "projects.p3.text": "Advanced queries in SQL Server, optimization, CTEs, stored procedures, and complex joins.",
+            "projects.view": "View project →",
+
+            "client.title": "Customer Centricity",
+            "client.intro": "I deeply believe in a <strong>Customer Centricity</strong> philosophy: understanding real challenges, translating needs into solutions, and building trust through measurable results.<br><br>My approach is based on:",
+            "client.l1": "Active listening",
+            "client.l2": "Simplifying the complex",
+            "client.l3": "Understanding business impact",
+            "client.l4": "Long-term relationships",
+            "client.l5": "Anticipating obstacles",
+            "client.l6": "Post-implementation support",
+
+            "skills.title": "Tech Stack & Skills",
+            "skills.python": "Python (Pandas, NumPy)",
+            "skills.ml": "Machine Learning (Scikit-Learn, PyTorch, TensorFlow)",
+            "skills.sql": "Advanced SQL (T-SQL)",
+            "skills.pbi": "Power BI (DAX)",
+            "skills.eda": "EDA & Data Cleaning",
+            "skills.git": "Git & GitHub",
+            "skills.api": "APIs & JSON",
+            "skills.consulting": "Technical Consulting",
+            "skills.presales": "Pre-Sales Solutions",
+            "skills.analysis": "Functional Analysis"
+        }
+    };
+
+        let currentLang = 'es'; 
+        const langSwitch = document.getElementById('lang-switch');
+
+        function setLanguage(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+            // Actualizar solo el texto del botón, manteniendo el HTML interno
+            langSwitch.innerText = lang === 'es' ? 'EN | ES' : 'ES | EN';
+        }
+
+        langSwitch.addEventListener('click', () => {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            setLanguage(currentLang);
+            document.documentElement.lang = currentLang;
+        });
+    </script>
+</body>
+</html>
